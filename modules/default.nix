@@ -37,7 +37,9 @@
   ];
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  boot.initrd.systemd.enable = false;
+  boot.initrd.systemd.enable = true;
+  services.bootvine.enable = true;
+  services.bootvine.kmscon.enable = true;
 
   # support to build Raspberry PI SD card images
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];

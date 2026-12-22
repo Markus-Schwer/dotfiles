@@ -2,7 +2,7 @@
   description = "lemme smash";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     disko = {
@@ -18,7 +18,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     treefmt-nix = {
@@ -31,6 +31,10 @@
       url = "github:vic/nix-versions";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.treefmt-nix.follows = "treefmt-nix";
+    };
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -48,6 +52,7 @@
       flake-utils,
       nixgl,
       nix-versions,
+      bootvine,
       ...
     }:
     let
@@ -120,6 +125,7 @@
             ./modules
             agenix.nixosModules.default
             home-manager.nixosModules.home-manager
+            bootvine.nixosModules.default
             (
               { config, ... }:
               {
